@@ -9,7 +9,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 const iconSrc = (name: string) =>
   `/${name}?v=${createHash('sha256').update(readFileSync(`public/${name}`)).digest('hex').slice(0, 8)}`
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   define: {
     'import.meta.env.FOLIO_VERSION': JSON.stringify(
       JSON.parse(readFileSync('public/hub-manifest.json', 'utf8')).version,
@@ -43,7 +43,8 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       workbox: {
-        importScripts: ['/folio-sync.js'],
+        importScripts: mode === 'browser' ? [] : ['/folio-sync.js'],
+        globIgnores: mode === 'browser' ? ['**/folio-sync.js'] : [],
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,gz}'],
         navigateFallbackDenylist: [/^\/api\//],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
@@ -82,4 +83,4 @@ export default defineConfig({
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, './src') },
   },
-})
+}))

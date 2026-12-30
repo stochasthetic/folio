@@ -2,7 +2,7 @@
   "id": "folio",
   "name": "Folio",
   "description": "Personal wealth & cashflow manager",
-  "version": "2.6.0",
+  "version": "2.7.0",
   "install": "/settings#install",
   "platform": "pwa",
   "icon": "/icon.svg",

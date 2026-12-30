@@ -1,6 +1,8 @@
 import { delta, applyDelta } from '../../../server/delta.mjs'
 import { merge, type Data } from './merge.ts'
 
+export const browserOnly = import.meta.env?.MODE === 'browser'
+
 type Remote = { revision: string; data: Data }
 type State = {
   data: Data
@@ -114,7 +116,7 @@ function requestRetry() {
 }
 
 function scheduleSync(delay = 150) {
-  if (!state.linked || !online || conflict || fatal) return
+  if (browserOnly || !state.linked || !online || conflict || fatal) return
   window.clearTimeout(timer)
   timer = window.setTimeout(() => void syncNow(), delay)
 }
@@ -294,13 +296,14 @@ export async function initLedger() {
   window.addEventListener('pageshow', wake)
   window.setInterval(wake, 30000)
   // Only request automatic owner pairing on a clean browser installation.
-  if (!row && !hasLedger(state.data) && typeof location !== 'undefined' && navigator.onLine) {
+  if (!browserOnly && !row && !hasLedger(state.data) && typeof location !== 'undefined' && navigator.onLine) {
     await pair('').catch(() => undefined)
   }
   scheduleSync(0)
 }
 
 async function api(path: string, method = 'GET', payload?: unknown) {
+  if (browserOnly) throw new Error('Server features are disabled in this browser edition.')
   const response = await fetch('/api/folio/' + path, {
     method,
     cache: 'no-store',

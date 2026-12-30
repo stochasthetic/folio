@@ -61,6 +61,7 @@ export function SyncStatus() {
         </div>
       </div>
     )
+  if (import.meta.env.MODE === 'browser') return null
   if (!notice && !conflict && online && !(linked && dirty) && !pending) return null
   return (
     <a

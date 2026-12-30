@@ -23,6 +23,7 @@ export function Shell() {
     if (navigation !== 'POP' && !route.hash) window.scrollTo({ top: 0, behavior: 'instant' })
   }, [route.key, route.hash, navigation])
 
+  const [welcome, setWelcome] = useState(() => import.meta.env.MODE === 'browser' && !localStorage.getItem('folio-welcome'))
   const [modalOpen, setModalOpen] = useState(() => new URLSearchParams(location.search).has('record'))
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [memberModalOpen, setMemberModalOpen] = useState(false)
@@ -211,6 +212,17 @@ export function Shell() {
         </header>
 
         <main className="flex-1 p-3 sm:p-5 md:p-8 max-w-7xl mx-auto w-full">
+          {welcome && route.pathname === '/' && (
+            <aside className="mb-4 rounded-2xl border border-border bg-card p-4 text-sm space-y-2">
+              <strong>Welcome to Folio · This browser only</strong>
+              <p>Start with an account or record an expense. Your records stay in this browser and won’t sync across devices. Clearing site data can erase them.</p>
+              <div className="flex flex-wrap items-center gap-x-5 text-primary">
+                <a className="underline py-3" href="/settings#export">Back up or restore</a>
+                <a className="underline py-3" href="https://stochasthetic.com/folio/#tour">Tour with sample data</a>
+                <button className="font-semibold py-3" onClick={() => { localStorage.setItem('folio-welcome', '1'); setWelcome(false) }}>Got it</button>
+              </div>
+            </aside>
+          )}
           <Outlet context={{ onOpenNewTransaction: () => setModalOpen(true) }} />
         </main>
       </div>

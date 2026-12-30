@@ -11,6 +11,7 @@ import { AdaptiveSheet } from './ui/adaptive-sheet'
 
 export function AskAI({ compact = false }: { compact?: boolean }) {
   const [open, setOpen] = useState(false)
+  if (import.meta.env.MODE === 'browser') return null
   return (
     <>
       <button

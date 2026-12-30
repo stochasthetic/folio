@@ -1,12 +1,13 @@
 {
   "name": "folio",
   "private": true,
-  "version": "2.6.0",
+  "version": "2.7.0",
   "type": "module",
   "license": "MIT",
   "scripts": {
     "start": "vite preview --host 127.0.0.1 --port 4179 --strictPort",
     "dev": "vite",
+    "build:web": "tsc -b && vite build --mode browser && node scripts/web.mjs",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",

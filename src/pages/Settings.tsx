@@ -2,6 +2,7 @@ import { useLocation } from 'react-router-dom'
 import { Install } from '@/components/Install'
 import { ExportData } from '@/components/ExportData'
 import { HomePreferences } from '@/components/dashboard/HomePreferences'
+import { browserOnly } from '@/lib/sync'
 import { SyncPanel } from '@/lib/sync/SyncPanel'
 import { MigrationPanel } from '@/components/MigrationPanel'
 import { SafetyPanel } from '@/components/SafetyPanel'
@@ -175,11 +176,19 @@ export function Settings() {
     <div className="max-w-3xl mx-auto space-y-2 sm:space-y-4 animate-fade-in">
       <div className="pb-1">
         <h1 className="text-xl sm:text-2xl font-mono font-bold tracking-tight text-foreground">Settings</h1>
+        {browserOnly && <div className="my-3 text-sm space-y-2">
+          <p>Records stay in this browser. Clearing site data removes them. Save a private ZIP under Export &amp; restore.</p>
+          <a className="underline mr-4" href="https://stochasthetic.com/folio/">About Folio</a>
+          <a className="underline" href="https://github.com/stochasthetic/folio">GitHub and self-hosting</a>
+        </div>}
         <details className="text-sm">
           <summary className="cursor-pointer py-3">
             <span>Folio v{import.meta.env.FOLIO_VERSION}</span> · What's new
           </summary>
           <ul className="space-y-2 text-muted-foreground mb-3">
+            <li>
+              2.7 · Browser edition with local storage and manual backups.
+            </li>
             <li>
               2.6 · Pending Splits account for accurate split-bill balances, configurable default repayment
               account, and one-click Settle All per person.
@@ -828,14 +837,14 @@ export function Settings() {
         id="settings-protection"
         expanded={expanded === 'settings-protection'}
         onExpand={setExpanded}
-        title="Sync & security"
-        subtitle="Device pairing, app lock, language, rates, and history"
+        title={browserOnly ? 'Security & preferences' : 'Sync & security'}
+        subtitle={browserOnly ? 'App lock, language, rates, and history' : 'Device pairing, app lock, language, rates, and history'}
         icon={<Shield className="h-4 w-4 text-emerald-500" aria-hidden="true" />}
         defaultOpen={false}
         className="scroll-mt-20 rounded-2xl border border-border bg-card p-3 sm:p-5"
       >
         <div className="space-y-4 pt-2">
-          <SyncPanel />
+          {!browserOnly && <SyncPanel />}
           <SafetyPanel />
           <MigrationPanel />
         </div>

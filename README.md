@@ -2,7 +2,7 @@
 
 An offline-first personal finance app for desktop and mobile. Record purchases, split bills, scan receipts, plan budgets, track investments and see where your money goes. No account or AI subscription required.
 
-[Explore the tour](https://folio.stochasthetic.com/) · [Manual setup](#manual-setup) · [Private sync and recovery](server/README.md) · [MIT license](LICENSE)
+[Explore the tour](https://stochasthetic.com/folio/) · [Manual setup](#manual-setup) · [Private sync and recovery](server/README.md) · [MIT license](LICENSE)
 
 ![Folio reports with fictional data](docs/reports.webp)
 
@@ -67,3 +67,7 @@ python server/browser_test.py
 - Device lock is a local interface guard. Use OS encryption and a screen lock. Manual ZIP and JSON exports contain plaintext. Protect them like the original financial records.
 - The recycle bin tracks up to 200 individual transaction changes. Server snapshots and independent backups are the recovery path for older or bulk changes.
 - Rates are manual and used for historical reporting. Financial projections are estimates. A new browser requires initial network access. Treat browser storage as a working copy.
+
+## Browser-only deployment
+
+Run `npm ci` and `npm run build:web`. Publish only `dist/` at the root of a dedicated HTTPS origin with SPA fallback. The included Pages headers and redirects target Stochasthetic. Adapt them for your own host. Never serve the private API on the public site. This edition disables pairing, sync, server backups and AI. Use Settings → Export & restore to save a private ZIP before changing browsers or clearing site data. The normal `npm run build` still supports private hosting.
