@@ -1,0 +1,22 @@
+[Unit]
+Description=Folio private ledger
+After=network.target
+
+[Service]
+User=folio
+StateDirectory=folio
+StateDirectoryMode=0700
+WorkingDirectory=/opt/folio
+Environment=FOLIO_DIR=/var/lib/folio
+EnvironmentFile=/etc/folio/origin.env
+ExecStart=/usr/bin/node /opt/folio/server/folio.mjs serve
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

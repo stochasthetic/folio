@@ -1,0 +1,5 @@
+Set up Folio locally for me from https://github.com/stochasthetic/folio. Use a terminal on my computer. If you cannot run commands there, guide me one step at a time for my OS.
+
+Check Git and Node.js 24.21+ with npm. Clone into a fresh folder, preserve any existing installs and data, and inspect README.md and package scripts. Use the included lockfile. Run npm ci, npm test, npm run build, then npm start. Keep it on http://127.0.0.1:4179 only. If occupied, stop and ask before changing the address. Verify the page loads and shows Folio, using a fresh browser profile if available. Report what you actually verified and any errors.
+
+Keep this browser-only. Do not access financial files, import data, expose ports, connect external services or enable sync or AI. Show me how to reopen it at the same address, add a first account, install the PWA if supported, and export a private backup before clearing browser data.

@@ -1,0 +1,19 @@
+{
+  "id": "folio",
+  "name": "Folio",
+  "description": "Personal wealth & cashflow manager",
+  "version": "2.6.0",
+  "install": "/settings#install",
+  "platform": "pwa",
+  "icon": "/icon.svg",
+  "url": "/",
+  "health": "/api/folio/health",
+  "color": "#212128",
+  "tags": [
+    "finance",
+    "investments",
+    "wealth",
+    "budget"
+  ],
+  "deviceVersion": true
+}

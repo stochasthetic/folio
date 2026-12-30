@@ -1,0 +1,12 @@
+**
+!package*.json
+!tsconfig*.json
+!index.html
+!vite.config.ts
+!public/
+!public/**
+!server/
+!server/*.mjs
+!server/*.mts
+!src/
+!src/**

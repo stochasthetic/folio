@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-income: var(--income);
+  --color-expense: var(--expense);
+  --color-transfer: var(--transfer);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root,
+[data-theme="slate"] {
+  --radius: 0.5rem;
+  --background: #0A0E17;
+  --foreground: #F8FAFC;
+  --card: #111827;
+  --card-foreground: #F8FAFC;
+  --popover: #111827;
+  --popover-foreground: #F8FAFC;
+  --primary: #3B82F6;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1E293B;
+  --secondary-foreground: #94A3B8;
+  --muted: #1E293B;
+  --muted-foreground: #64748B;
+  --accent: #10B981;
+  --accent-foreground: #000000;
+  --destructive: #EF4444;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #3B82F6;
+  --income: #10B981;
+  --expense: #EF4444;
+  --transfer: #60A5FA;
+}
+
+/* 1. Obsidian Theme (Deep Purple & Charcoal Dark) */
+[data-theme="obsidian"] {
+  --radius: 0.5rem;
+  --background: #16161A;
+  --foreground: #ECECF1;
+  --card: #1F1F24;
+  --card-foreground: #ECECF1;
+  --popover: #1F1F24;
+  --popover-foreground: #ECECF1;
+  --primary: #8B5CF6;
+  --primary-foreground: #FFFFFF;
+  --secondary: #282832;
+  --secondary-foreground: #D4D4D8;
+  --muted: #23232A;
+  --muted-foreground: #9CA3AF;
+  --accent: #10B981;
+  --accent-foreground: #FFFFFF;
+  --destructive: #F43F5E;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #8B5CF6;
+  --income: #10B981;
+  --expense: #F43F5E;
+  --transfer: #A78BFA;
+}
+
+/* 2. OLED Pure Dark */
+[data-theme="oled"] {
+  --radius: 0.5rem;
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --card: #0C0C0E;
+  --card-foreground: #FFFFFF;
+  --popover: #0C0C0E;
+  --popover-foreground: #FFFFFF;
+  --primary: #38BDF8;
+  --primary-foreground: #000000;
+  --secondary: #16161A;
+  --secondary-foreground: #A1A1AA;
+  --muted: #16161A;
+  --muted-foreground: #71717A;
+  --accent: #34D399;
+  --accent-foreground: #000000;
+  --destructive: #FB7185;
+  --border: #222226;
+  --input: #222226;
+  --ring: #38BDF8;
+  --income: #34D399;
+  --expense: #FB7185;
+  --transfer: #38BDF8;
+}
+
+/* 3. Nordic Frost (Soft Dark) */
+[data-theme="nord-dark"] {
+  --radius: 0.5rem;
+  --background: #242933;
+  --foreground: #ECEFF4;
+  --card: #2E3440;
+  --card-foreground: #ECEFF4;
+  --popover: #2E3440;
+  --popover-foreground: #ECEFF4;
+  --primary: #88C0D0;
+  --primary-foreground: #2E3440;
+  --secondary: #3B4252;
+  --secondary-foreground: #E5E9F0;
+  --muted: #3B4252;
+  --muted-foreground: #D8DEE9;
+  --accent: #A3BE8C;
+  --accent-foreground: #2E3440;
+  --destructive: #BF616A;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: #88C0D0;
+  --income: #A3BE8C;
+  --expense: #BF616A;
+  --transfer: #81A1C1;
+}
+
+/* 4. Swiss Minimalist (Crisp Light) */
+[data-theme="swiss"],
+.light {
+  --radius: 0.5rem;
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #1E40AF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFF6FF;
+  --secondary-foreground: #1E40AF;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #059669;
+  --accent-foreground: #FFFFFF;
+  --destructive: #DC2626;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #1E40AF;
+  --income: #059669;
+  --expense: #DC2626;
+  --transfer: #2563EB;
+}
+
+/* 5. Warm Cream & Paper (Soft Light) */
+[data-theme="cream"] {
+  --radius: 0.5rem;
+  --background: #F7F5EE;
+  --foreground: #292524;
+  --card: #FFFFFF;
+  --card-foreground: #292524;
+  --popover: #FFFFFF;
+  --popover-foreground: #292524;
+  --primary: #0F766E;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFECE1;
+  --secondary-foreground: #44403C;
+  --muted: #EFECE1;
+  --muted-foreground: #78716C;
+  --accent: #B45309;
+  --accent-foreground: #FFFFFF;
+  --destructive: #DC2626;
+  --border: #E7E3D4;
+  --input: #E7E3D4;
+  --ring: #0F766E;
+  --income: #059669;
+  --expense: #DC2626;
+  --transfer: #0F766E;
+}
+
+/* 6. Nordic Snow (Soft Light) */
+[data-theme="nord-light"] {
+  --radius: 0.5rem;
+  --background: #ECEFF4;
+  --foreground: #2E3440;
+  --card: #FFFFFF;
+  --card-foreground: #2E3440;
+  --popover: #FFFFFF;
+  --popover-foreground: #2E3440;
+  --primary: #5E81AC;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E5E9F0;
+  --secondary-foreground: #3B4252;
+  --muted: #E5E9F0;
+  --muted-foreground: #4C566A;
+  --accent: #2E7D32;
+  --accent-foreground: #FFFFFF;
+  --destructive: #C62828;
+  --border: #D8DEE9;
+  --input: #D8DEE9;
+  --ring: #5E81AC;
+  --income: #2E7D32;
+  --expense: #C62828;
+  --transfer: #5E81AC;
+}
+
+/* 7. Liquid Glass (Dark Glassmorphic) */
+[data-theme="liquid-glass"] {
+  --radius: 0.75rem;
+  --background: #090D16;
+  --foreground: #F1F5F9;
+  --card: rgba(19, 27, 46, 0.75);
+  --card-foreground: #F8FAFC;
+  --popover: #111827;
+  --popover-foreground: #F8FAFC;
+  --primary: #38BDF8;
+  --primary-foreground: #090D16;
+  --secondary: rgba(56, 189, 248, 0.12);
+  --secondary-foreground: #38BDF8;
+  --muted: rgba(255, 255, 255, 0.06);
+  --muted-foreground: #94A3B8;
+  --accent: #10B981;
+  --accent-foreground: #090D16;
+  --destructive: #F43F5E;
+  --border: rgba(56, 189, 248, 0.2);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #38BDF8;
+  --income: #34D399;
+  --expense: #FB7185;
+  --transfer: #38BDF8;
+}
+
+/* 8. Frosted Glass (Light Glassmorphic) */
+[data-theme="frosted-light"],
+.light[data-theme="frosted-light"] {
+  --radius: 0.75rem;
+  --background: #F1F5F9;
+  --foreground: #0F172A;
+  --card: rgba(255, 255, 255, 0.85);
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #6366F1;
+  --primary-foreground: #FFFFFF;
+  --secondary: rgba(99, 102, 241, 0.1);
+  --secondary-foreground: #6366F1;
+  --muted: rgba(0, 0, 0, 0.04);
+  --muted-foreground: #64748B;
+  --accent: #0D9488;
+  --accent-foreground: #FFFFFF;
+  --destructive: #EF4444;
+  --border: rgba(99, 102, 241, 0.2);
+  --input: rgba(0, 0, 0, 0.08);
+  --ring: #6366F1;
+  --income: #0D9488;
+  --expense: #EF4444;
+  --transfer: #6366F1;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  /* Force tabular numbers for financial figures */
+  .tnum, [data-tnum] {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+  }
+}
+
+/* Micro-animations */
+@keyframes fade-slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-slide-up 0.25s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in { animation: none; }
+}
+
+/* Narrow screens use the platform text face, with aligned figures for money. */
+@media (max-width: 767px) {
+  body { --font-mono: var(--font-sans); font-variant-numeric: tabular-nums; }
+  .font-mono, .tnum { font-family: var(--font-sans); }
+  .overview-grid > div { padding: 13px; min-width: 0; border-radius: 18px; }
+  .overview-grid > div:first-child { background: linear-gradient(125deg, color-mix(in srgb,var(--primary) 20%,var(--card)), var(--card)); }
+  .overview-grid .text-xl {font-size:clamp(14px,4vw,19px); margin-top:6px;}
+  .overview-grid .tracking-wider {letter-spacing:0;font-size:11px;}
+  .entry-form input:not([type=checkbox]), .entry-form select {font-size:16px; min-height:44px; border-radius:14px;}
+  .entry-form #tx-amount {font-size:22px;}
+  .entry-form button[aria-pressed] { min-height:44px; }
+  .entry-form summary {min-height:44px;line-height:36px;}
+}
+@media (max-width: 767px) {
+ .account-summary > div { padding:10px 6px; min-width:0; }
+ .account-summary svg { display:none; }
+ .account-summary .text-xl { font-size:clamp(11px,3.2vw,16px); overflow-wrap:anywhere; }
+ .account-summary .text-xs { font-size:11px; }
+}
+
+/* SVG marks receive focus on tap in Chromium. Keep keyboard focus on the chart. */
+.recharts-wrapper, .recharts-wrapper * { -webkit-tap-highlight-color: transparent; }
+.recharts-wrapper :is(svg,g,path,circle,rect):focus,
+.recharts-wrapper:focus:not(:focus-visible) { outline: none; }
+.recharts-wrapper:has(:focus-visible), .recharts-wrapper:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+@page { size: A4 landscape; margin: 10mm; }
+@media print {
+  html, body { height:auto !important; overflow:visible !important; margin:0 !important; }
+  :is(.folio-paper,.folio-library-paper) { width:100% !important; max-width:100% !important; padding:0 !important; }
+  :is(.folio-paper,.folio-library-paper) :is(div,section,article) { min-width:0 !important; overflow:visible !important; }
+  :is(.folio-paper,.folio-library-paper) table { width:100% !important; min-width:0 !important; table-layout:fixed !important; border-collapse:collapse; }
+  :is(.folio-paper,.folio-library-paper) :is(th,td,td *,th *) {
+    white-space:normal !important; overflow-wrap:anywhere !important; overflow:visible !important;
+    font-size:8.5pt !important; line-height:1.25 !important; padding:0 !important;
+  }
+  :is(.folio-paper,.folio-library-paper) thead { display:table-header-group }
+  :is(.folio-paper,.folio-library-paper) tr { break-inside:avoid; }
+}
+
+@media print {
+  :is(.folio-paper,.folio-library-paper) table :is(td,th) { padding: 1mm 1.2mm !important; }
+  .folio-library-paper table :is(td,th) * { max-width:100%; text-overflow:clip; }
+  .folio-library-paper table[data-statement] th:nth-child(2) { width:26%; }
+  .folio-library-paper table[data-statement] td .inline-flex { display:block; }
+  .folio-library-paper table[data-statement] td svg { display:none; }
+  .folio-library-paper table[data-statement] td:first-child div { display:block; }
+  .folio-library-paper .truncate { white-space:normal; overflow-wrap:anywhere; }
+  .folio-library-paper table { break-inside:auto !important; }
+}

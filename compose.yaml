@@ -1,0 +1,19 @@
+services:
+  folio:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      FOLIO_ORIGIN: ${FOLIO_ORIGIN:-http://127.0.0.1:8787}
+    ports:
+      - "127.0.0.1:${FOLIO_PORT:-8787}:8787"
+    volumes:
+      - ledger:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:8787/api/folio/health',{headers:{Host:new URL(process.env.FOLIO_ORIGIN).host}},r=>process.exit(r.statusCode===200?0:1))"]
+      interval: 30s
+      timeout: 5s
+volumes:
+  ledger:

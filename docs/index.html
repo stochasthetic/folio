@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio — Personal finance, offline first</title>
+<meta name="description" content="Explore Folio with sample data. Track expenses, split bills and plan budgets in an open-source app that works offline.">
+<link rel="icon" href="icon.svg">
+<meta property="og:image" content="https://folio.delulu.dpdns.org/reports.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="tour.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><img width="34" height="34" src="icon.svg" alt="">Folio</a><small>v2.6.0</small>
+<nav><a href="#tour">Tour</a><a href="#setup">Install</a><a href="https://github.com/stochasthetic/folio">GitHub ↗</a></nav></header>
+<main>
+<section class="intro">
+<div><h1>Where did my<br>money <em>go?</em></h1>
+<p>From this morning’s coffee to next month’s rent, track spending, split bills and plan ahead. Folio works offline and keeps your records in your browser by default.</p>
+<div class="actions"><a class="primary" href="#setup">Get Folio <span>↓</span></a><a href="#tour">Explore the app →</a></div>
+</div>
+<div class="visual"><svg aria-hidden="true" viewBox="0 0 600 650" preserveAspectRatio="none"><defs><pattern id="lines" width="600" height="12" patternUnits="userSpaceOnUse"><path d="M0 1H600" stroke="#8372bf" opacity=".32"/></pattern></defs><path fill="url(#lines)" d="M0 520 Q65 510 115 365T239 367T350 305T475 205T600 32V650H0Z"/></svg>
+<img class="phone" alt="Folio overview with fictional account balances and monthly spending" src="home-m.webp">
+<small>Sample data</small></div>
+</section>
+<section id="tour">
+<h2>A month in Folio</h2>
+<div id="choices" role="group" aria-label="Select a screen">
+<button aria-pressed="true">Reports</button><button aria-pressed="false">History</button><button aria-pressed="false">Budgets</button><button aria-pressed="false">Accounts</button><button aria-pressed="false">Overview</button></div>
+<p id="caption" aria-live="polite">See where ₹31,379 went this month. Compare categories, switch months or export a report.</p>
+<a id="zoom" href="reports.webp" target="_blank" rel="noopener"><picture><source media="(max-width:650px)" srcset="reports-m.webp"><img src="reports.webp" alt="Folio reports with fictional data" loading="lazy"></picture></a>
+<div class="legend"><small>Fictional data</small><a id="full" target="_blank" rel="noopener" href="reports.webp">Open full size ↗</a></div>
+</section>
+<section id="more"><h2>Everyday details</h2>
+<div>
+<details open><summary>How do I split dinner?</summary><p>Record the payment once and assign each friend’s share. Folio tracks what you’re owed separately from your own spending. Settle several bills with one repayment.</p></details>
+<details><summary>Can I scan a receipt?</summary><p>Scan it on your device, check the suggested amount and save the entry. You can also import a CSV or migrate from Paisa.</p></details>
+<details><summary>What can I plan ahead for?</summary><p>Check upcoming bills in Planner, track investments with manual prices or try different repayment amounts in the debt payoff calculator.</p></details>
+<details><summary>Does it need an AI service?</summary><p>No. Ask questions like “How much did I spend last month?” on the device. For more complex questions, you can connect a local model on your private server.</p></details>
+<details><summary>Where does my data live?</summary><p>In your browser on this device. Clearing site data can erase it. Save a private ZIP backup from Settings. For multiple devices, you can <a href="https://github.com/stochasthetic/folio/blob/main/server/README.md">host your own sync server</a>. All paired devices share the same ledger.</p></details>
+</div></section>
+<section id="setup"><div><h2>Get Folio</h2><p>Free and open source under the MIT license. Start on your computer with Git and Node.js 24.21 or newer.</p></div>
+<div><h3>With an AI agent</h3><p>Paste this prompt into an agent with terminal access on your computer. Setup needs no financial files.</p>
+<button class="primary" id="copy">Copy setup prompt</button><span id="message" role="status"></span>
+<details><summary>Read the prompt</summary><pre id="prompt">Set up Folio locally for me from https://github.com/stochasthetic/folio. Use a terminal on my computer. If you cannot run commands there, guide me one step at a time for my OS.
+
+Check Git and Node.js 24.21+ with npm. Clone into a fresh folder, preserve any existing installs and data, and inspect README.md and package scripts. Use the included lockfile. Run npm ci, npm test, npm run build, then npm start. Keep it on http://127.0.0.1:4179 only. If occupied, stop and ask before changing the address. Verify the page loads and shows Folio, using a fresh browser profile if available. Report what you actually verified and any errors.
+
+Keep this browser-only. Do not access financial files, import data, expose ports, connect external services or enable sync or AI. Show me how to reopen it at the same address, add a first account, install the PWA if supported, and export a private backup before clearing browser data.</pre></details>
+<h3>Manual setup</h3><p>Run these commands in your terminal.</p>
+<pre>git clone https://github.com/stochasthetic/folio.git
+cd folio
+npm ci
+npm test
+npm run build
+npm start</pre>
+<p>Open <code>http://127.0.0.1:4179</code> in your browser. Use the same address and browser profile each time. To reopen, run <code>npm start</code> in the Folio folder.</p>
+<a href="https://github.com/stochasthetic/folio#manual-setup">Installation guide ↗</a>
+</div></section>
+</main>
+<footer>Folio v2.6.0 <a href="https://github.com/stochasthetic">By stochasthetic ↗</a></footer>
+</body></html>

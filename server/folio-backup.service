@@ -1,0 +1,17 @@
+[Unit]
+Description=Save and verify a Folio snapshot
+
+[Service]
+Type=oneshot
+User=folio
+StateDirectory=folio
+StateDirectoryMode=0700
+Environment=FOLIO_DIR=/var/lib/folio
+Environment=RESTIC_CACHE_DIR=/var/lib/folio/restic-cache
+EnvironmentFile=/etc/folio/backup.env
+ExecStart=/bin/bash /opt/folio/server/backup.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077

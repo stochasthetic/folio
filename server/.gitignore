@@ -1,0 +1,5 @@
+*.sqlite*
+*.env
+*.json
+snapshots/
+verified-offsite
