@@ -2,7 +2,7 @@
 
 An offline-first personal finance app for desktop and mobile. Record purchases, split bills, scan receipts, plan budgets, track investments and see where your money goes. No account or AI subscription required.
 
-[Explore the tour](https://folio.delulu.dpdns.org/) · [Manual setup](#manual-setup) · [Private sync and recovery](server/README.md) · [MIT license](LICENSE)
+[Explore the tour](https://folio.stochasthetic.com/) · [Manual setup](#manual-setup) · [Private sync and recovery](server/README.md) · [MIT license](LICENSE)
 
 ![Folio reports with fictional data](docs/reports.webp)
 
