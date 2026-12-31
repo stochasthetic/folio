@@ -2,7 +2,9 @@
 
 An offline-first personal finance app for desktop and mobile. Record purchases, split bills, scan receipts, plan budgets, track investments and see where your money goes. No account or AI subscription required.
 
-[Explore the tour](https://stochasthetic.com/folio/) · [Manual setup](#manual-setup) · [Private sync and recovery](server/README.md) · [MIT license](LICENSE)
+[Open Folio](https://folio.stochasthetic.com/) · [Explore the tour](https://stochasthetic.com/folio/) · [Manual setup](#manual-setup) · [Private sync and recovery](server/README.md) · [MIT license](LICENSE)
+
+The browser edition stores records on this device. Export a private ZIP from Settings before clearing site data or switching browsers. Self-host for sync.
 
 ![Folio reports with fictional data](docs/reports.webp)
 
